@@ -41,3 +41,7 @@ Set `ADMIN_TOKEN` (16 or more random characters) to enable automatic hiding of r
 ## Maintenance
 
 On start-up and every hour the server rolls expired sample listings forward so the demo market never empties, removes expired sessions, and prunes inactive guest accounts. Guest sessions last 7 days and registered sessions 30 days, both renewed with use. Existing databases are migrated automatically on start-up. See [docs/CHANGES.md](docs/CHANGES.md) for the full list of changes in this release and [docs/API-CONTRACT.md](docs/API-CONTRACT.md) for the API.
+
+## Deploying on Vercel
+
+`vercel.json` builds the front end with Vite and routes `/api/*` to `api/index.js`, which runs the same Express API as a serverless function. The database then lives in `/tmp`, which Vercel wipes whenever the function instance is recycled, and separate instances do not share it. Accounts, listings and offers created on a Vercel deployment are therefore temporary; the sample listings are re-seeded each time. Treat a Vercel deployment as a demo. For data that must last, run `npm start` on a host with a persistent disk and point `DB_PATH` at it.
