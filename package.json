@@ -1,0 +1,26 @@
+{
+  "name": "farmlink-ng",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {"node": ">=22.16.0"},
+  "scripts": {
+    "dev": "node server.js --dev",
+    "build": "vite build",
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "lucide-react": "^0.525.0",
+    "@fontsource-variable/dm-sans": "^5.2.5",
+    "@fontsource-variable/fraunces": "^5.2.5"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5",
+    "sharp": "^0.34.2",
+    "playwright": "^1.53.0"
+  }
+}
